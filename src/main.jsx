@@ -1,3 +1,5 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { createRoot } from 'react-dom/client';
 function Terms(){const terms=[
  ['Booking and availability','Availability depends on the selected bike, rental date and start time. A request is subject to rental-provider confirmation.'],
  ['Rental duration','Choose a same-day or 24-hour rental package. The rental clock begins at the selected start time.'],
