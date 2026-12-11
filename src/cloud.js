@@ -102,3 +102,12 @@ export async function deleteBooking(id) {
     }
   });
 }
+export async function deleteVehicleModel(id) {
+  return call('/rest/v1/rpc/ags_delete_vehicle_model', {
+    method: 'POST',
+    token: await token(),
+    body: {
+      p_model_id: id
+    }
+  });
+}
