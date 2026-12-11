@@ -45,13 +45,40 @@ export default function CloudAdmin(){
   );
  }
 
- async function handleDeleteFleet(model,loc){
-  if(!window.confirm(`Remove all ${model.name} bikes from ${loc}? Bikes linked to booking history cannot be deleted.`))return;
-  await execute(
-   ()=>editFleetQuantity(model.id,loc,0),
-   'Vehicle inventory removed successfully.'
+ async function handleDeleteFleet(model, loc, rows) {
+  const total = rows.length;
+
+  if (total === 0) {
+    setError('No vehicles available to delete.');
+    return;
+  }
+
+  const value = window.prompt(
+    `How many ${model.name} bikes do you want to delete from ${loc}?\nTotal bikes: ${total}`,
+    '1'
   );
- }
+
+  if (value === null) return;
+
+  const qty = Number(value);
+
+  if (!value.trim() || !Number.isInteger(qty) ||
+      qty < 1 || qty > total) {
+    setError(`Enter a quantity between 1 and ${total}.`);
+    return;
+  }
+
+  const remaining = total - qty;
+
+  if (!window.confirm(
+    `Delete ${qty} ${model.name} bike(s) from ${loc}?\n${remaining} bike(s) will remain.`
+  )) return;
+
+  await execute(
+    () => editFleetQuantity(model.id, loc, remaining),
+    'Vehicle quantity updated successfully.'
+  );
+}
 
  function localDate(value){
   const d=new Date(value);
@@ -154,7 +181,7 @@ export default function CloudAdmin(){
  type="button"
  className="ags-delete-booking"
  disabled={busy}
- onClick={()=>handleDeleteFleet(m,loc)}
+ onClick={()=>handleDeleteFleet(m,loc,rows)}
 >
  Delete
 </button>
