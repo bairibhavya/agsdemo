@@ -31,7 +31,6 @@ export async function addUnit({model_id,location,unit_code}){return call('/rest/
 export async function setUnitActive(id,active){return call(`/rest/v1/vehicle_units?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',token:await token(),body:{active}})}
 export async function updateModel(id,updates){return call(`/rest/v1/vehicle_models?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',token:await token(),body:updates})}
 export async function updateBooking(id,status){return call('/rest/v1/rpc/ags_update_booking',{method:'POST',token:await token(),body:{p_booking_id:id,p_status:status}})}
-export async function deleteBooking(id){const rows=await call(`/rest/v1/bookings?id=eq.${encodeURIComponent(id)}&select=id`,{method:'DELETE',token:await token(),prefer:'return=representation'});if(!Array.isArray(rows)||rows.length!==1)throw Error('Booking was not deleted. Check administrator permissions.');return rows[0];}
 export async function extendBooking(id,newEnd){return call('/rest/v1/rpc/ags_extend_booking',{method:'POST',token:await token(),body:{p_booking_id:id,p_new_end:new Date(newEnd).toISOString()}})}
 export async function createVehicleModel({name,category,same_day_price,day_price}){const id=`ags-custom-${crypto.randomUUID()}`;return call('/rest/v1/vehicle_models',{method:'POST',token:await token(),prefer:'return=representation',body:{id,name:name.trim(),category,same_day_price:Number(same_day_price),day_price:Number(day_price),active:true}})}
 export async function getPublicModels(){return call('/rest/v1/vehicle_models?select=id,name,category,same_day_price,day_price,photo_url&active=eq.true&order=name')}
@@ -68,4 +67,47 @@ export async function addUnitsBulk({model_id,location,quantity}){
  const prefix=location==='Nellore'?'NL':'ON';
  const body=Array.from({length:qty},()=>({model_id,location,unit_code:`${prefix}-${model_id.toUpperCase()}-${crypto.randomUUID().slice(0,8).toUpperCase()}`}));
  return call('/rest/v1/vehicle_units',{method:'POST',token:await token(),prefer:'return=representation',body});
+}
+
+
+export async function editFleetQuantity(model_id, location, quantity) {
+  return call('/rest/v1/rpc/ags_edit_fleet_quantity', {
+    method: 'POST',
+    token: await token(),
+    body: {
+      p_model_id: model_id,
+      p_location: location,
+      p_quantity: quantity
+    }
+  });
+}
+
+export async function editBookingDetails(id, details) {
+  return call('/rest/v1/rpc/ags_edit_booking_details', {
+    method: 'POST',
+    token: await token(),
+    body: {
+      p_id: id,
+      ...details
+    }
+  });
+}
+
+export async function deleteBooking(id) {
+  return call('/rest/v1/rpc/ags_delete_booking', {
+    method: 'POST',
+    token: await token(),
+    body: {
+      p_id: id
+    }
+  });
+}
+export async function deleteVehicleModel(id) {
+  return call('/rest/v1/rpc/ags_delete_vehicle_model', {
+    method: 'POST',
+    token: await token(),
+    body: {
+      p_model_id: id
+    }
+  });
 }
