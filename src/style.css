@@ -1,100 +1,96 @@
-
-/* Our Location — Wider Maps */
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
-.ags-location-grid > .reviews-panel {
-  width: 100%;
-  max-width: 530px;
-  margin: 0 auto;
-}
+:root{font-family:Inter,Arial,sans-serif;color:#10223b;background:#f7f9fc;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{text-decoration:none;color:inherit}button,input,select{font:inherit}button{cursor:pointer}img{display:block;max-width:100%}.container{width:min(1250px,calc(100% - 64px));margin:auto}.glass{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(244,249,255,.77));border:1px solid rgba(190,204,225,.55);box-shadow:0 16px 42px rgba(14,40,75,.075),inset 0 1px 1px rgba(255,255,255,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.89);border-bottom:1px solid rgba(190,204,225,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.nav-wrap{min-height:80px;display:flex;align-items:center;gap:20px;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;flex-shrink:0}.brand-i
+@media(max-width:1200px){.nav-links{gap:14px}.brand strong{font-size:16px}.nav-links>a{font-size:11px}.nav-action .btn{font-size:11px;padding:11px}.container{width:min(1160px,calc(100% - 48px))}}
+@media(max-width:920px){.nav-wrap{min-height:70px}.nav-action>.btn{display:none}.menu-button{display:flex;align-items:center;justify-content:center;background:#eaf3fb;border:0;color:#104773;width:43px;height:43px;border-radius:6px}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:15px 24px 25px;background:rgba(249,252,255,.98);box-shadow:0 14px 22px #12345422;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links>a{font-size:14px;padding:14px 0}.mobile-only{display:block;margin-top:13px}.hero-inner{padding-top:80px}.hero{min-height:600px}.cards-grid,.features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefits-grid{grid-template-columns:repeat(2,1fr);gap:20px;padding:21px 0}.benefits-grid span{border:0}.search-box{grid-template-columns:repeat(2,1fr)}.detail-layout,.booking-layout,.terms-layout{grid-template-columns:1fr}.detail-image img{height:420px}.detail-aside{max-width:650px}.footer-grid{grid-template-columns:repeat(
+@media(max-width:600px){.container{width:calc(100% - 34px)}.brand strong{font-size:16px}.brand small{font-size:10px}.hero{min-height:0;background-position:62% center}.hero-inner{padding-top:66px;padding-bottom:35px}.hero h1{font-size:40px;letter-spacing:-1.6px}.hero-copy>p{font-size:14px}.hero-buttons{flex-wrap:wrap}.hero-search{margin-top:45px}.search-box,.listing-filter{grid-template-columns:1fr}.search-box{padding:16px}.search-box>.btn{width:100%}.benefits-grid{gap:20px}.benefits-grid span{font-size:11px;justify-content:start;gap:7px}.benefits-grid svg{width:19px}.section{padding-top:54px;padding-bottom:58px}.section-row{align-items:start;flex-direction:column}.section-title h2{font-size:29px}.cards-grid,.features-grid,.contact-grid,.about-grid{grid-template-columns:1fr}.car-media{height:230px}.promo{padding:33px 24px}.promo h2{font-size:27px}.promo-icon{display:none}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{gap:
 
-.ags-location-grid iframe {
-  display: block;
-  width: 100%;
-  max-width: 460px;
-  height: 360px;
-  aspect-ratio: auto;
-  margin: 20px auto 16px;
-  border: 0;
-}
+/* Bike rental demo image polish */
+.car-media img{object-position:center center}.hero-copy{max-width:720px}.hero-kicker span{background:#46e5bb}.promo-icon{color:#13828a}
 
-@media (max-width: 600px) {
-  .ags-location-grid > .reviews-panel {
-    max-width: 100%;
-  }
 
-  .ags-location-grid iframe {
-    width: 100%;
-    max-width: 460px;
-    height: 360px;
-  }
-}
-
-/* ================================
-   PAYMENT QR SECTION
-================================ */
-
-.payment-qr-section {
-  width: 100%;
-  margin: 22px 0;
-  padding: 22px 18px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.payment-qr-section h3 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--text, #ffffff);
-}
-
-.payment-qr-section p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted, #aeb8c5);
-}
-
-.payment-qr-section p strong {
-  color: var(--text, #ffffff);
-}
-
-.payment-qr-image {
-  display: block;
-  width: 220px;
-  height: 220px;
-  max-width: 100%;
-  object-fit: contain;
-  padding: 10px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-}
-
-/* Mobile adjustments */
-@media (max-width: 600px) {
-  .payment-qr-section {
-    margin: 18px 0;
-    padding: 18px 14px;
-    border-radius: 13px;
-  }
-
-  .payment-qr-section h3 {
-    font-size: 17px;
-  }
-
-  .payment-qr-image {
-    width: 200px;
-    height: 200px;
-  }
-}
-/* Owner editor dialogs only */
-.ags-editor-dialog{width:min(600px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #d9e4f0;border-radius:18px;padding:26px;color:#092850;background:#fff;box-shadow:0 24px 90px #07182c55;font-family:inherit}
-.ags-editor-dialog::backdrop{background:#07182c99;backdrop-filter:blur(3px)}
-.ags-editor-dialog .owner-panel-title{padding-bottom:16px;border-bottom:1px solid #e3eaf3;margin-bottom:18px}.ags-editor-dialog h2{font-size:22px}.ags-editor-dialog button{border:1px solid #d5e1f0;border-radius:8px;padding:10px 15px;background:#f4f7fb;color:#123b66;font-weight:700}.ags-editor-dialog button:disabled{opacity:.5;cursor:not-allowed}.ags-modal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ags-modal-form label{display:grid;gap:7px;font-size:13px;font-weight:700;min-width:0}.ags-modal-form input:not([type=checkbox]),.ags-modal-form select,.ags-modal-form textarea{width:100%;min-width:0;padding:11px;border:1px solid #cbd9e6;border-radius:8px;background:white;color:#123b66;font:inherit}.ags-modal-form input:focus,.ags-modal-form select:focus,.ags-modal-form textarea:focus{outline:2px solid #1457B3;outline-offset:1px}.ags-modal-form p,.ags-modal-form small,.ags-modal-form>strong,.ags-modal-wide,.ags-modal-photo,.ags-modal-counts,.ags-modal-stepper,.ag
+/* =========================================================
+   RIDE / CLUB — editorial visual redesign (bike-exclusive)
+   This stylesheet overrides the inherited car-rental aesthetic.
+   ========================================================= */
+:root{font-family:'DM Sans',Arial,sans-serif;color:#111827;background:#FFFFFF;--ink:#111827;--accent:#1457B3;--cream:#FFFFFF;--line:#D9E3F0;--muted:#656963;--display:'Barlow Condensed',Impact,'Arial Narrow',sans-serif}
+html{scroll-behavior:smooth}body{background:var(--cream)}
+.container{width:min(1290px,calc(100% - 80px))}
+.glass{background:#FFFFFF;border:1px solid #DCE4EF;box-shadow:0 12px 40px rgba(32,32,28,.055);backdrop-filter:none;-webkit-backdrop-filter:none}
+.site-header{background:#FFFFFF;border-bottom:1px solid #D9E3F0;backdrop-filter:none;box-shadow:none}
+.nav-wrap{min-height:82px;gap:18px}
+.brand{gap:13px}.brand-icon{width:100px;height:95px;display:grid;place-items:center;background:var(--ink);color:#fff;clip-path:polygon(0 0,100% 0,100% 78%,80% 100%,0 100%)}
+.brand strong{font-family:var(--display);font-size:27px;letter-spacing:.7px;text-transform:uppercase;line-height:1}
+.brand small{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:#64665f}
+.nav-links{gap:22px}.nav-links>a{padding:31px 0;font-size:11px;letter-spacing:.9px;text-transform:uppercase;font-weight:800;color:#32342e;border:0;position:relative}
+.nav-links>a::after{content:'';height:3px;bottom:20px;left:0;right:100%;position:absolute;background:var(--accent);transition:right .22s}
+.nav-links>a:hover,.nav-links>a.active{color:var(--accent)}.nav-links>a.active::after,.nav-links>a:hover::after{right:0}
+.btn{border-radius:2px;min-height:48px;padding:13px 21px;font-size:12px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;box-shadow:none;transition:transform .22s,background .22s,color .22s}
+.btn:hover{transform:translateY(-2px);box-shadow:3px 5px 0 #0C274924}
+.btn-primary{background:var(--accent);color:#111827;border:1px solid var(--accent);box-shadow:none}
+.btn-primary:hover{background:#246BC8}.btn-outline{background:transparent;border:1px solid #111827;color:#111827}
+.btn-white{background:#FFFFFF;color:#151818;border:1px solid #FFFFFF}.btn-green{background:#0B2548;color:#fff}
+.hero{min-height:720px;color:#fff;overflow:visible;isolation:isolate;background:#111722}
+.hero:before{content:'';z-index:-2;position:absolute;inset:0 0 0 39%;background:url('/images/ags-hero-bike-scooty.png') center 54%/cover no-repeat;filter:saturate(.7) contrast(1.12)}
+.hero:after{content:'';z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#101722 0%,#101722 23%,rgba(12,23,41,.92) 41%,rgba(12,23,41,.38) 77%,rgba(12,23,41,.18) 100%)}
+.hero-shine{background:none}.hero-inner{padding-top:123px;padding-bottom:166px;min-height:720px}
+.hero-copy{max-width:780px}.hero-kicker{font-size:12px;letter-spacing:3px;color:#fff;font-weight:800}
+.hero-kicker span{width:30px;height:3px;background:var(--accent)!important;border-radius:0}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(86px,10.4vw,162px);letter-spacing:-1.5px;line-height:.79;max-width:800px;margin:30px 0 29px;text-wrap:balance}
+.hero h1 em{display:block;font-style:normal;color:var(--accent);letter-spacing:-1px}
+.hero-copy>p{font-size:16px;line-height:1.8;max-width:500px;color:#ecece8}
+.hero-buttons{margin-top:31px;gap:13px}.hero-buttons .btn-outline{background:transparent;border:1px solid #D9E4F1;color:#fff}
+.hero-search{position:absolute;bottom:-67px;left:0;right:0;margin:0;z-index:5}
+.search-box{max-width:unset;border-radius:0;grid-template-columns:1.25fr 1fr 1fr auto;gap:10px;padding:23px 27px;background:#F4F7FC;border:1px solid #E1E8F2;box-shadow:12px 12px 0 rgba(20,87,179,.98)}
+.search-box label,.listing-filter label,.booking-form label{color:#353832;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.search-box input,.search-box select,.listing-filter input,.listing-filter select,.booking-form input,.booking-form select{height:52px;border:1px solid #ccc9bd;border-radius:2px;background:#fff;color:#111827;font-size:13px;letter-spacing:0}
+.search-box>.btn{height:52px}.search-box input:focus,.search-box select:focus,.listing-filter input:focus,.booking-form input:focus,.booking-form select:focus{border-color:var(--accent);box-shadow:0 0 0 2px #1457B322}
+.benefits{background:#FFFFFF;border-bottom:1px solid #DCE4EF;padding-top:99px}
+.benefits-grid{min-height:100px}.benefits-grid span{font-size:11px;letter-spacing:.5px;text-transform:uppercase;font-weight:800;color:#292d28;border-color:#d7d2c5}
+.benefits-grid svg{color:var(--accent);width:24px}
+.section{padding-top:95px;padding-bottom:98px}.section-title .eyebrow,.eyebrow{color:var(--accent);font-weight:800;letter-spacing:2.3px;font-size:11px;text-transform:uppercase}
+.section-title h2,.promo h2,.page-hero h1{font-family:var(--display);text-transform:uppercase;font-weight:900;letter-spacing:-.3px}
+.section-title h2{font-size:clamp(48px,5.8vw,76px);line-height:.96;margin:12px 0 17px}
+.section-title p{color:#72756f;max-width:580px;font-size:14px}
+.section-row{margin-bottom:40px}.text-link{color:#171c1b;font-size:12px;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid var(--accent)}
+.cards-grid{gap:19px}.car-card{border-radius:0;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 30px rgba(20,22,20,.045);border:1px solid #DCE4EF}
+.car-card:hover{transform:translateY(-6px);box-shadow:12px 12px 0 rgba(23,27,27,.11)}
+.car-media{height:270px;background:linear-gradient(125deg,#E5ECF5,#d9d6cc);overflow:hidden}
+.car-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.78);transition:transform .5s,filter .5s}.car-card:hover .car-media img{transform:scale(1.06);filter:saturate(1.04)}
+.status{top:16px;right:16px;border-radius:0;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:10px 12px;box-shadow:none}
+.status.available{background:#1c241e}.status.booked{background:#83543d}
+.car-info{padding:26px}.vehicle-type{color:#1457B3;letter-spacing:1.4px;font-size:10px;font-weight:800;margin-bottom:11px}
+.car-card h3{font-family:var(--display);font-size:36px;font-weight:800;line-height:1;letter-spacing:0;margin:0 0 16px;text-transform:uppercase}
+.specs{gap:12px;font-size:11px;color:#555952;margin-bottom:20px;padding-bottom:17px;border-bottom:1px solid #e9e5dd}
+.pricing-grid{gap:0;border:1px solid #DCE4EF}.price-col{border:0;background:#F8FAFD;border-radius:0}.price-col+.price-col{border-left:1px solid #DCE4EF}
+.price-heading,.price-col:nth-child(2) .price-heading{background:#EDF2F9;color:#272c26;text-transform:uppercase;font-size:11px;letter-spacing:1px;padding:11px 4px}
+.price-line{padding:16px 7px;border:0}.price-line span{font-size:10px;color:#777b73}.price-line b{font-family:var(--display);font-size:31px;letter-spacing:0;color:#171b1a}
+.extra-line{justify-content:flex-start;font-size:11px;color:#787b72;margin:19px 0}
+.car-actions{gap:8px}.car-actions .btn{font-size:11px;letter-spacing:0;padding:13px 7px;min-width:0}
+.section-soft{background:#0D2345;color:#FFFFFF;position:relative;overflow:hidden}
+.section-soft:before{content:'RIDE';position:absolute;bottom:-110px;right:-40px;font:900 380px var(--display);letter-spacing:-16px;line-height:1;color:#ffffff06;pointer-events:none}
+.section-soft .section-title h2{color:#FFFFFF}.section-soft .section-title p{color:#B6C5DA}
+.features-grid{position:relative;gap:18px}.feature{background:#172D4A!important;border:1px solid #36506C;border-radius:0;padding:34px;box-shadow:none;min-height:240px}
+.feature-icon{width:58px;height:58px;border:1px solid #1457B355;background:#1457B322;color:var(--accent);border-radius:0}
+.feature h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:27px;letter-spacing:.2px}.feature p{color:#B6C5DA;font-size:13px;line-height:1.8}
+.promo{border-radius:0;min-height:360px;position:relative;overflow:hidden;background:#1457B3;border:0;padding:66px 70px;box-shadow:14px 14px 0 #111827}
+.promo .eyebrow{color:#111827}.promo h2{color:#111827;font-size:clamp(45px,5vw,68px);line-height:.95;max-width:650px}.promo p{color:#D7E5F7;font-size:14px}
+.promo-icon{color:#181c1b;opacity:.16;transform:rotate(-15deg) scale(2.4);margin-right:70px}.promo .btn-primary{background:#0D2345;border-color:#0D2345;color:#fff}
+.footer{background:#101722;color:#d5d9d2;padding-top:70px;border-top:6px solid var(--accent)}
+.footer-brand{font-family:var(--display);font-size:29px;letter-spacing:.5px;text-transform:uppercase}.footer-grid h4{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#fff}.footer-grid p{color:#989e97}.footer-grid a:not(.btn){color:#b7bcb5}.footer-bottom{border-top:1px solid #31435F;color:#929990}
+.floating-wa{background:var(--accent);color:#111827;border:2px solid #161b19;border-radius:0;box-shadow:6px 6px 0 #161b1b}
+.page-hero{background:#0C1B30;color:#fff;padding:86px 0 100px;border-bottom:8px solid var(--accent)}
+.page-hero:before{content:'RIDE';width:auto;height:auto;top:-110px;right:5%;border-radius:0;background:none;font:900 340px var(--display);color:#ffffff08;line-height:1}
+.page-hero .eyebrow{color:var(--accent)}.page-hero h1{font-size:clamp(65px,8vw,110px);line-height:.91;max-width:970px;position:relative}.page-hero p:not(.eyebrow){color:#D7E2F0;position:relative}
+.listing-filter{border-radius:0;background:#FFFFFF;padding:26px;gap:20px;border-left:6px solid var(--accent)}
+.results-title h2,.detail-panel h2,.detail-aside h2,.booking-form h2,.contact-card h2,.reviews-panel h2{font:800 37px/1 var(--display);text-transform:uppercase;letter-spacing:.3px}
+.results-title p{color:#727970;font-size:12px}
+.detail-layout{grid-template-columns:1.3fr 1fr}.detail-image,.detail-panel,.detail-aside,.booking-form,.booking-summary,.terms-card,.terms-side,.reviews-panel,.contact-card{border-radius:0}
+.detail-image img{height:490px}.detail-panel,.detail-aside{padding:35px}.detail-panel>p,.detail-aside p{color:#62695f}.detail-specs svg{color:var(--accent)}
+.charges{border-top:1px solid #DCE4EF}.charges p{color:#686c65}.charges strong{color:#111827}.mini-note{color:#7b7d75}
+.booking-layout{grid-template-columns:1.3fr .83fr}.booking-form{padding:38px}.booking-form h2{margin-bottom:34px}
+.booking-summary>img{height:265px}.summary-content{padding:32px}.summary-content h3{font:800 40px var(--display);text-transform:uppercase}
+.summary-total strong{color:var(--accent);font-family:var(--display);font-size:40px}
+.availability-message{border-radius:0}.notice{border-radius:0}
+.about-photo{border-radius:0;min-height:510px;box-shadow:12px 12px 0 var(--accent);filter:saturate(.78)}
+.term-number{color:var(--accent);font-family:var(--display);font-size:25px}.term h3{font-family:var(--display);font-size:25px;text-transform:uppercase}.term p,.terms-side p{color:#70746d}
+.reviews-panel{max-width:940px;padding:50px}.reviews-panel iframe{border-radius:0!important}
