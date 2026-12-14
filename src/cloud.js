@@ -51,8 +51,11 @@ export async function getPublicModels() {
 
       return {
         ...model,
-        total_inventory: Number(nellore) + Number(ongole)
-      };
+total_inventory: Number(nellore) + Number(ongole),
+branch_inventory: {
+  Nellore: Number(nellore),
+  Ongole: Number(ongole)
+}      };
     })
   );
 
