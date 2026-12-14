@@ -26,32 +26,101 @@ const pad=n=>String(n).padStart(2,'0');
 const dateLocal=(d)=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const defaultStart=()=>dateLocal(new Date(Date.now()+2*3600000));
 const defaultEnd=()=>dateLocal(new Date(Date.now()+26*3600000));
-function useModels(){
- const [models,setModels]=useState([]);
- const [loading,setLoading]=useState(true);
- const [error,setError]=useState('');
- useEffect(()=>{
-  let active=true, request=0;
-  const refresh=async()=>{
-   const seq=++request;
-   setLoading(true);setError('');setModels([]);
-   try{
-    if(!cloudReady)throw new Error('Vehicle service not configured');
-    const data=await getPublicModels();
-    if(!Array.isArray(data))throw new Error('Invalid vehicle response');
-    if(active&&seq===request)setModels(data.map(x=>{
-     const original=bikes.find(b=>b.id===x.id);
-     const type=x.category,sameDay=Number(x.same_day_price),day=Number(x.day_price);
-     return {...(original||{}),id:x.id,name:x.name,type,variant:original?.variant||(type==='Scooter'?'Scooter':'Self-drive Bike'),transmission:original?.transmission||(type==='Scooter'?'Automatic':'Manual'),seats:2,fuel:'Petrol',description:x.description||`${x.name} self-drive rental in Nellore and Ongole.`,sameDay,day,self:{h12:sameDay,h24:day},image:x.photo_url||'',extraHour:70,extraKm:4,km12:140,km24:140};
-    }));
-   }catch(err){if(active&&seq===request){setModels([]);setError(err.message||'Could not load vehicles');}}
-   finally{if(active&&seq===request)setLoading(false);}
-  };
-  const visible=()=>{if(document.visibilityState==='visible')refresh()};
-  refresh();window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',visible);
-  return()=>{active=false;window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',visible)};
- },[]);
- return {models,loading,error};
+function useModels() {
+  const [models, setModels] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    let running = false;
+
+    const refresh = async () => {
+      if (!active || running) return;
+      running = true;
+
+      try {
+        if (!cloudReady) {
+          throw new Error('Vehicle service not configured');
+        }
+
+        const data = await getPublicModels();
+
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid vehicle response');
+        }
+
+        const updatedModels = data.map(x => {
+          const original = bikes.find(b => b.id === x.id);
+          const type = x.category;
+          const sameDay = Number(x.same_day_price);
+          const day = Number(x.day_price);
+
+          return {
+            ...(original || {}),
+            id: x.id,
+            name: x.name,
+            type,
+            variant: original?.variant ||
+              (type === 'Scooter' ? 'Scooter' : 'Self-drive Bike'),
+            transmission: original?.transmission ||
+              (type === 'Scooter' ? 'Automatic' : 'Manual'),
+            seats: 2,
+            fuel: 'Petrol',
+            description: x.description ||
+              `${x.name} self-drive rental in Nellore and Ongole.`,
+            sameDay,
+            day,
+            self: {
+              h12: sameDay,
+              h24: day
+            },
+            image: x.photo_url || '',
+            extraHour: 70,
+            extraKm: 4,
+            km12: 140,
+            km24: 140
+          };
+        });
+
+        if (active) {
+          setModels(updatedModels);
+          setError('');
+        }
+
+      } catch (err) {
+        if (active) {
+          setModels([]);
+          setError(err.message || 'Could not load vehicles');
+        }
+      } finally {
+        running = false;
+        if (active) setLoading(false);
+      }
+    };
+
+    const visible = () => {
+      if (document.visibilityState === 'visible') {
+        refresh();
+      }
+    };
+
+    refresh();
+
+    const timer = setInterval(visible, 15000);
+
+    window.addEventListener('focus', visible);
+    document.addEventListener('visibilitychange', visible);
+
+    return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener('focus', visible);
+      document.removeEventListener('visibilitychange', visible);
+    };
+  }, []);
+
+  return { models, loading, error };
 }
 function FleetNotice({loading,error}){return <div className="notice" role="status">{loading?'Loading vehicles…':error?'Unable to load vehicles. Please refresh or contact AGS.':'No vehicles currently available.'}</div>}
 function useLiveAvailability(modelId,location,start,end){
