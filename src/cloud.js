@@ -9,8 +9,12 @@ export const currentSession=()=>readSession();
 function headers(token,prefer){return {'apikey':anon,'Authorization':`Bearer ${token||anon}`,'Content-Type':'application/json',...(prefer?{'Prefer':prefer}:{})}};
 async function call(path,{method='GET',body,token,prefer}={}){
  if(!cloudReady)throw Error('Supabase config invalid. VITE_SUPABASE_URL must be https://PROJECT.supabase.co and VITE_SUPABASE_ANON_KEY must be a public key.');
- const res=await fetch(`${base}${path}`,{method,headers:headers(token,prefer),body:body===undefined?undefined:JSON.stringify(body)});
- const data=await res.json().catch(()=>null);
+const res = await fetch(`${base}${path}`, {
+  method,
+  cache: 'no-store',
+  headers: headers(token, prefer),
+  body: body === undefined ? undefined : JSON.stringify(body)
+}); const data=await res.json().catch(()=>null);
  if(!res.ok)throw Error(data?.message||data?.error_description||data?.hint||`Supabase returned HTTP ${res.status}`);
  return data;
 }
@@ -33,8 +37,27 @@ export async function updateModel(id,updates){return call(`/rest/v1/vehicle_mode
 export async function updateBooking(id,status){return call('/rest/v1/rpc/ags_update_booking',{method:'POST',token:await token(),body:{p_booking_id:id,p_status:status}})}
 export async function extendBooking(id,newEnd){return call('/rest/v1/rpc/ags_extend_booking',{method:'POST',token:await token(),body:{p_booking_id:id,p_new_end:new Date(newEnd).toISOString()}})}
 export async function createVehicleModel({name,category,same_day_price,day_price}){const id=`ags-custom-${crypto.randomUUID()}`;return call('/rest/v1/vehicle_models',{method:'POST',token:await token(),prefer:'return=representation',body:{id,name:name.trim(),category,same_day_price:Number(same_day_price),day_price:Number(day_price),active:true}})}
-export async function getPublicModels(){return call('/rest/v1/vehicle_models?select=id,name,category,same_day_price,day_price,photo_url&active=eq.true&order=name')}
-export async function getAvailability(model_id,location,start,end){return call('/rest/v1/rpc/available_unit_count',{method:'POST',body:{p_model_id:model_id,p_location:location,p_start:new Date(start).toISOString(),p_end:new Date(end).toISOString()}})}
+export async function getPublicModels() {
+  const models = await call(
+    '/rest/v1/vehicle_models?select=id,name,category,description,same_day_price,day_price,photo_url&active=eq.true&order=name'
+  );
+
+  const results = await Promise.all(
+    models.map(async model => {
+      const [nellore, ongole] = await Promise.all([
+        totalUnits(model.id, 'Nellore'),
+        totalUnits(model.id, 'Ongole')
+      ]);
+
+      return {
+        ...model,
+        total_inventory: Number(nellore) + Number(ongole)
+      };
+    })
+  );
+
+  return results.filter(model => model.total_inventory > 0);
+}export async function getAvailability(model_id,location,start,end){return call('/rest/v1/rpc/available_unit_count',{method:'POST',body:{p_model_id:model_id,p_location:location,p_start:new Date(start).toISOString(),p_end:new Date(end).toISOString()}})}
 
 // Public requests use a protected Supabase Edge Function, never direct inserts into bookings.
 export async function submitPublicBooking(payload){
