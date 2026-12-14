@@ -266,13 +266,31 @@ function CarDetails(){
     <aside className="glass detail-aside"><p className="eyebrow">CLEAR PACKAGE PRICING</p><h2>Choose your rental</h2><PriceGrid car={car}/>
       <div className="charges"><p><Clock3 size={18}/> Extra hour <strong>{money(car.extraHour)}/hour</strong></p><p><Route size={18}/> Extra kilometre <strong>{money(car.extraKm)}/km</strong></p></div>
       <p className="mini-note">Same-day package is up to 14 hours. Daily allowance is 140 km. Valid licence required; helmets provided and no security deposit as stated in AGS policy.</p>
-      <Link className="btn btn-primary btn-full" to={`/booking?car=${car.id}`}>Check Dates & Book <ArrowRight size={17}/></Link>
+      <Link className="btn btn-primary btn-full" to={`/booking?car=${car.id}&location=${Number(car.branch_inventory?.Nellore || 0) > 0 ? 'Nellore' : 'Ongole'}`}>Check Dates & Book <ArrowRight size={17}/></Link>
       <Chat label="Ask about this bike" outline message={`Hello, I would like to know more about the ${car.name} rental.`}/>
     </aside>
   </section></>;
 }
-function Booking(){const [params]=useSearchParams(),navigate=useNavigate(),{models,loading,error:modelsError}=useModels();const [selectedId,setCarId]=useState(params.get('car')||''),[location,setLocation]=useState(params.get('location')||'Nellore'),[start,setStart]=useState(params.get('start')||defaultStart()),[end,setEnd]=useState(params.get('end')||defaultEnd()),[name,setName]=useState(''),[phone,setPhone]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[submitted,setSubmitted]=useState(false);const car=models.find(x=>x.id===selectedId)||models[0];const carId=car?.id||'';const quote=car?rentalQuote(car,start,end):null,live=useLiveAvailability(carId,location,start,end);const otherLocation=location==='Nellore'?'Ongole':'Nellore',other=useLiveAvailability(carId,otherLocation,start,end);const booked=cloudReady&&!live.loading&&!live.error&&live.total>0&&live.count===0;const available=!!car&&cloudReady&&!live.loading&&!live.error&&live.count>0;const otherAvailable=!other.loading&&!other.error&&other.count>0;
- if(!car)return <><PageHero tag="BOOK YOUR RIDE" title="Reserve your bike"/><section className="section container"><FleetNotice loading={loading} error={modelsError}/><Link to="/bikes" className="btn btn-outline">Find Bikes</Link></section></>;
+function Booking(){const [params]=useSearchParams(),navigate=useNavigate(),{models,loading,error:modelsError}=useModels();const [selectedId,setCarId]=useState(params.get('car')||''),[location,setLocation]=useState(params.get('location')||'Nellore'),[start,setStart]=useState(params.get('start')||defaultStart()),[end,setEnd]=useState(params.get('end')||defaultEnd()),[name,setName]=useState(''),[phone,setPhone]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[submitted,setSubmitted]=useState(false);const branchModels = models.filter(x =>   Number(x.branch_inventory?.[location] || 0) > 0 );  const car = branchModels.find(x => x.id === selectedId);const carId=car?.id||'';const quote=car?rentalQuote(car,start,end):null,live=useLiveAvailability(carId,location,start,end);const otherLocation=location==='Nellore'?'Ongole':'Nellore',other=useLiveAvailability(carId,otherLocation,start,end);const booked=cloudReady&&!live.loading&&!live.error&&live.total>0&&live.count===0;const available=!!car&&cloudReady&&!live.loading&&!live.error&&live.count>0;const otherAvailable=!other.loading&&!other.error&&other.count>0;
+ if (!car) return <>
+  <PageHero
+    tag="BOOK YOUR RIDE"
+    title="Reserve your bike"
+  />
+  <section className="section container">
+    {loading || modelsError ? (
+      <FleetNotice loading={loading} error={modelsError}/>
+    ) : (
+      <div className="notice">
+        Please select an available bike at your preferred branch.
+      </div>
+    )}
+    <Link to={`/bikes?location=${location}`}
+      className="btn btn-outline">
+      Find Bikes
+    </Link>
+  </section>
+</>;
  function message(booking) {
   return `*AGS SELF DRIVE WHEELS*
 *PAID BOOKING REQUEST*
@@ -306,7 +324,7 @@ Please confirm my booking.`;
     <label>
       Choose bike
       <select value={carId} onChange={e => setCarId(e.target.value)}>
-        {models.map(b => (
+        {branchModels.map(b => (
           <option value={b.id} key={b.id}>{b.name}</option>
         ))}
       </select>
