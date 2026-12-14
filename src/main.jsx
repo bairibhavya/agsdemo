@@ -60,6 +60,7 @@ function useModels() {
             ...(original || {}),
             id: x.id,
             name: x.name,
+branch_inventory: x.branch_inventory || {},
             type,
             variant: original?.variant ||
               (type === 'Scooter' ? 'Scooter' : 'Self-drive Bike'),
@@ -242,13 +243,16 @@ function PageHero({tag,title,copy}){return <div className="page-hero"><div class
 function Cars(){
  const [params,setParams]=useSearchParams();const {models,loading,error}=useModels();
  const location=params.get('location')||'Nellore',start=params.get('start')||defaultStart(),end=params.get('end')||defaultEnd(),type=params.get('type')||'all';
- const filtered=models.filter(b=>type==='all'||b.type===type);
+ const filtered = models.filter(b =>
+  Number(b.branch_inventory?.[location] || 0) > 0 &&
+  (type === 'all' || b.type === type)
+);
  const setFilter=(key,value)=>setParams(prev=>{const next=new URLSearchParams(prev);next.set(key,value);return next});
  return <><PageHero tag="EXPLORE THE FLEET" title="Find your ideal bike" copy="Choose a branch and rental dates. Check real bike availability before booking."/><section className="section container">
  <div className="listing-filter glass ags-unified-filters"><label>Pickup Location<select value={location} onChange={e=>setFilter('location',e.target.value)}><option>Nellore</option><option>Ongole</option></select></label><label>Category<select value={type} onChange={e=>setFilter('type',e.target.value)}>
   <option value="all">All Bikes & Scooties</option>
   {[...new Set(models.map(b=>b.type))].map(t=><option key={t} value={t}>{t}</option>)}</select></label><GuidedDateTimes start={start} end={end} onStart={v=>setFilter('start',v)} onEnd={v=>setFilter('end',v)}/></div>
- <div className="results-title"><h2>{filtered.length} bikes to explore</h2><p>{location} · Availability for selected dates. Confirmed bookings block a bike only for overlapping periods.</p></div><div className="cards-grid">{filtered.map(car=><CarCard key={car.id} car={car} location={location} start={start} end={end}/>)}</div>{!filtered.length&&(loading||error||!models.length?<FleetNotice loading={loading} error={error}/>:<div className="notice">No bikes match those filters.</div>)}</section></>;
+ <div className="results-title"><h2>{filtered.length} bikes to explore</h2><p>{location} · Availability for selected dates. Confirmed bookings block a bike only for overlapping periods.</p></div><div className="cards-grid">{filtered.map(car=><CarCard key={car.id} car={car} location={location} start={start} end={end}/>)}</div>{!filtered.length&&(loading||error||!models.length?<FleetNotice loading={loading} error={error}/>:<div className="notice">No bikes available in {location} for the selected category.</div>)}</section></>;
 }
 function CarDetails(){
  const {id}=useParams(),{models,loading,error}=useModels(),car=models.find(x=>x.id===id);
